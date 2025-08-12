@@ -1,24 +1,30 @@
-import logo from './logo.svg';
+//We are making reviewer App
+import {BrowserRouter as Router, Routes, Route} from "react-router-dom";
 import './App.css';
+import { ReviewProvider } from "./contexts/ReviewContext";
+
+
+import Report from './pages/Report';
+import Pending from "./pages/Pending";
+import Review from "./pages/Review2";
+import Nav from "./components/Nav";
+
 
 function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+  
+
+
+  return ( // Here we rapped the entire app in ReviewContext Provider. We have to give value that's why provider.
+    <ReviewProvider>
+    <Router>
+    <Nav/>
+    <Routes>
+      <Route path="/" element={<Report />}></Route>
+      <Route path="/pending" element={<Pending />}></Route>
+      <Route path="/review" element={<Review />}></Route>
+    </Routes>
+    </Router> 
+    </ReviewProvider>
   );
 }
 
